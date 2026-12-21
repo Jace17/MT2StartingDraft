@@ -11,6 +11,7 @@ namespace MT2StartingDraft.Plugin
         public static ConfigEntry<bool>? startingDraft;
         public static ConfigEntry<int>? starterCards;
         public static ConfigEntry<int>? stewardCards;
+        public static ConfigEntry<bool>? alwaysInfused;
 
         internal static new ManualLogSource Logger = new(MyPluginInfo.PLUGIN_GUID);
         public void Awake()
@@ -34,6 +35,11 @@ namespace MT2StartingDraft.Plugin
                 "StewardCardsToAdd",
                 0,
                 "How many of each train steward card to add\n盾牌乘务员和长矛乘务员的每种初始数量");
+
+            alwaysInfused = Config.Bind("General",
+                "AlwaysInfused",
+                false,
+                "Drafted cards are always infused when playing Wurmkin.");
 
             // Uncomment if you need harmony patches, if you are writing your own custom effects.
             var harmony = new Harmony(MyPluginInfo.PLUGIN_GUID);
@@ -147,6 +153,11 @@ namespace MT2StartingDraft.Plugin
                 rewardNamesToAdd.Add("CardDraftLevelUpUnitRailforged");
                 rewardNamesToAdd.Add("CardDraftLevelUpUnitRailforged");
             }
+            if (mainClass.Cheat_GetNameEnglish() == "Punished")
+            {
+                rewardNamesToAdd.Add("CardDraftLevelUpUnitPunished");
+                rewardNamesToAdd.Add("CardDraftLevelUpUnitPunished");
+            }
 
             // Add sub class banner units
             if (subClass.Cheat_GetNameEnglish() == "Awoken")
@@ -208,6 +219,11 @@ namespace MT2StartingDraft.Plugin
             {
                 rewardNamesToAdd.Add("CardDraftLevelUpUnitRailforged");
                 rewardNamesToAdd.Add("CardDraftLevelUpUnitRailforged");
+            }
+            if (subClass.Cheat_GetNameEnglish() == "Punished")
+            {
+                rewardNamesToAdd.Add("CardDraftLevelUpUnitPunished");
+                rewardNamesToAdd.Add("CardDraftLevelUpUnitPunished");
             }
 
             // Add rare banner unit
@@ -391,7 +407,7 @@ namespace MT2StartingDraft.Plugin
             }
 
             // Only during starting draft
-            if (__instance.GetNumBattlesWon() > 0)
+            if (alwaysInfused || __instance.GetNumBattlesWon() > 0)
             {
                 return;
             }
