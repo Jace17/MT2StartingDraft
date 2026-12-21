@@ -406,8 +406,8 @@ namespace MT2StartingDraft.Plugin
                 return;
             }
 
-            // Only during starting draft
-            if (alwaysInfused || __instance.GetNumBattlesWon() > 0)
+            // Only during starting draft unless AlwaysInfused is activated in the config
+            if (__instance.GetNumBattlesWon() > 0 && (Plugin.alwaysInfused == null || !Plugin.alwaysInfused.Value))
             {
                 return;
             }
