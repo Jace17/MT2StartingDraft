@@ -289,13 +289,15 @@ namespace MT2StartingDraft.Plugin
                 __instance.RemoveCardFromDeck(card);
             }
 
+            bool setPurified = __instance.GetMainClass().Cheat_GetNameEnglish() == "Wurmkin" || __instance.GetSubClass().Cheat_GetNameEnglish() == "Wurmkin";
+
             // Add the main and sub champion starter cards to the deck
             if (Plugin.starterCards != null && Plugin.starterCards.Value > 0)
             {
                 CardData mainChampionStarterCard = __instance.GetMainChampionData().starterCardData;
                 CardData subChampionStarterCard = __instance.GetSubChampionData().starterCardData;
-                __instance.AddCardToDeck(mainChampionStarterCard, null, false, Plugin.starterCards.Value - 1, false, false, true, false, true);
-                __instance.AddCardToDeck(subChampionStarterCard, null, false, Plugin.starterCards.Value - 1, false, false, true, false, true);
+                __instance.AddCardToDeck(mainChampionStarterCard, null, false, Plugin.starterCards.Value - 1, false, false, true, setPurified, true);
+                __instance.AddCardToDeck(subChampionStarterCard, null, false, Plugin.starterCards.Value - 1, false, false, true, setPurified, true);
             }
 
             // Add the steward cards to the deck
@@ -303,8 +305,8 @@ namespace MT2StartingDraft.Plugin
             {
                 CardData shieldSteward = ___allGameData.FindCardDataByName("TrainStewardShield");
                 CardData spearSteward = ___allGameData.FindCardDataByName("TrainStewardSpear");
-                __instance.AddCardToDeck(shieldSteward, null, false, Plugin.stewardCards.Value - 1, false, false, true, false, true);
-                __instance.AddCardToDeck(spearSteward, null, false, Plugin.stewardCards.Value - 1, false, false, true, false, true);
+                __instance.AddCardToDeck(shieldSteward, null, false, Plugin.stewardCards.Value - 1, false, false, true, setPurified, true);
+                __instance.AddCardToDeck(spearSteward, null, false, Plugin.stewardCards.Value - 1, false, false, true, setPurified, true);
             }
 
             // Add the start of run rewards to the SaveManager
